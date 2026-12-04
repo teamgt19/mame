@@ -23,7 +23,7 @@
 
 // device type definition
 DECLARE_DEVICE_TYPE(PIONEER_LDV4200HLE, pioneer_ldv4200hle_device)
-DECLARE_DEVICE_TYPE(PIONEER_LDV8000HLE, pioneer_ldv8000hle_device)
+DECLARE_DEVICE_TYPE(PIONEER_LDV4200HLE_V8000, pioneer_ldv4200hle_v8000_device)
 
 
 
@@ -232,10 +232,12 @@ private:
 
 
 // Partial LD-V8000: shared LD-V4200 behavior plus Register H commands.
-class pioneer_ldv8000hle_device : public pioneer_ldv4200hle_device
+// Named ldv4200hle_v8000 so it does not collide with the standalone LD-V8000 HLE
+// (machine/ldv8000hle.h, used by Galaxian 3), which has a different class layout.
+class pioneer_ldv4200hle_v8000_device : public pioneer_ldv4200hle_device
 {
 public:
-	pioneer_ldv8000hle_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock = 0);
+	pioneer_ldv4200hle_v8000_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock = 0);
 
 protected:
 	virtual void device_start() override ATTR_COLD;

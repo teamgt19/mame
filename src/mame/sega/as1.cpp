@@ -171,7 +171,7 @@ private:
 	required_ioport m_start;
 	required_ioport_array<4> m_players;
 	required_device_array<i8251_device, 2> m_uart;
-	required_device<pioneer_ldv8000hle_device> m_player;
+	required_device<pioneer_ldv4200hle_v8000_device> m_player;
 };
 
 DEFINE_DEVICE_TYPE_PRIVATE(SEGA_AS1_DEVICE, sega_as1_state, sega_as1_state, "segas32_pcb_as1", "Sega AS-1 Multi 32 PCB")
@@ -313,7 +313,7 @@ void sega_as1_state::device_add_mconfig(machine_config &config)
 	I8251(config, m_uart[1], 0);
 
 	// The AS-1 appears to use an LD-V8000. According to Phil Bennett, it is a "clone" of LD-V4200.
-	PIONEER_LDV8000HLE(config, m_player);
+	PIONEER_LDV4200HLE_V8000(config, m_player);
 	m_player->set_serial_rate(9600);
 
 	// Polls USART once each frame
