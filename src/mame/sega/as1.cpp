@@ -325,7 +325,7 @@ void sega_as1_state::device_add_mconfig(machine_config &config)
 
 	// The game graphics are overlaid on top of the 16:9 laserdisc video.
 	config.device_remove("screen2");
-	screen_device &gamescreen(SCREEN(config, "gamescreen"));
+	screen_device &gamescreen(SCREEN(config, "gamescreen", SCREEN_TYPE_RASTER));
 	m_player->set_screen("gamescreen");
 	gamescreen.set_video_attributes(VIDEO_SELF_RENDER);
 	gamescreen.set_raw(XTAL(14'318'181)*2, 910, 0, 704, 525, 44, 524);
