@@ -54,7 +54,7 @@
 
 // devices
 DEFINE_DEVICE_TYPE(PIONEER_LDV4200HLE, pioneer_ldv4200hle_device, "ldv4200hle", "Pioneer LD-V4200 HLE")
-DEFINE_DEVICE_TYPE(PIONEER_LDV8000HLE, pioneer_ldv8000hle_device, "ldv8000hle", "Pioneer LD-V8000 HLE")
+DEFINE_DEVICE_TYPE(PIONEER_LDV4200HLE_V8000, pioneer_ldv4200hle_v8000_device, "ldv4200hle_v8000", "Pioneer LD-V8000 HLE (LD-V4200 based)")
 
 
 
@@ -111,8 +111,8 @@ pioneer_ldv4200hle_device::pioneer_ldv4200hle_device(const machine_config &mconf
 {
 }
 
-pioneer_ldv8000hle_device::pioneer_ldv8000hle_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock)
-	: pioneer_ldv4200hle_device(mconfig, PIONEER_LDV8000HLE, tag, owner, clock, 3)
+pioneer_ldv4200hle_v8000_device::pioneer_ldv4200hle_v8000_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock)
+	: pioneer_ldv4200hle_device(mconfig, PIONEER_LDV4200HLE_V8000, tag, owner, clock, 3)
 	, m_reg_h(0)
 {
 }
@@ -122,13 +122,13 @@ bool pioneer_ldv4200hle_device::process_model_command(uint16_t, uint32_t, error_
 	return false;
 }
 
-void pioneer_ldv8000hle_device::device_start()
+void pioneer_ldv4200hle_v8000_device::device_start()
 {
 	pioneer_ldv4200hle_device::device_start();
 	save_item(NAME(m_reg_h));
 }
 
-bool pioneer_ldv8000hle_device::process_model_command(uint16_t command, uint32_t value, error_code &err, char (&response)[11])
+bool pioneer_ldv4200hle_v8000_device::process_model_command(uint16_t command, uint32_t value, error_code &err, char (&response)[11])
 {
 	switch (command)
 	{
